@@ -1,0 +1,4 @@
+inspect-ai==0.3.289
+openai
+anthropic
+google-genai

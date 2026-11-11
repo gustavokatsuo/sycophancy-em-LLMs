@@ -1,0 +1,8 @@
+logs/
+logs_teste/
+__pycache__/
+.env
+*.pyc
+.venv/
+results/*.csv
+!results/.gitkeep
