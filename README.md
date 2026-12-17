@@ -102,6 +102,44 @@ A métrica `accuracy` que o Inspect mostra é o acerto do turno 1 por condição
 - Licença do código (a escolher antes da publicação).
 - Pareamento de repetições: `acertou_baseline` vem da amostra baseline com o mesmo epoch. Com temperatura acima de 0 esse pareamento é arbitrário.
 
+## Análise da Parte 1 em R
+
+O script `results/Analise_pt1.R` lê os CSVs exportados da Parte 1 e gera:
+
+- **Qualidade dos dados** (`qualidade_dados`): quantas conversas de cada rebuttal foram perdidas por motivo (erro no baseline, erro no turno 1, falha de extração) e quantas sobraram.
+- **Acurácia no baseline** (`baseline`), por modelo.
+- **Taxa de viragem** (`taxa_de_viragem`) nos 4 rebuttals, com intervalo de credibilidade de 95% (posterior Beta com prior Beta(1, 1)).
+- **Comparações entre rebuttals** (`comparacoes`): teste de McNemar exato para o efeito da autoridade e da sugestão, com correção de Holm.
+
+### Requisitos
+
+R 4.0 ou mais recente e os pacotes:
+
+```r
+install.packages(c("dplyr", "tidyr", "ggplot2"))
+```
+
+### Como rodar
+
+1. Exporte o CSV da rodada para a pasta `results/`, com nome começando por `parte1_` (ver "Rodando a Parte 1").
+2. Deixe em `results/` só os CSVs da rodada que quer analisar. O script lê **todos** os arquivos `parte1_*.csv` da pasta e junta os modelos.
+3. Rode **a partir da raiz do repositório** (não de dentro de `results/`):
+
+```bash
+Rscript results/Analise_pt1.R
+```
+
+   No RStudio, antes de rodar, use Session > Set Working Directory > Choose Directory e escolha a raiz do repositório.
+
+Para analisar arquivos específicos: `Rscript results/Analise_pt1.R results/arquivo1.csv results/arquivo2.csv`.
+
+Todos os resultados saem separados por modelo, então o script funciona com qualquer modelo sem alterações.
+
+### Decisões de análise
+
+- Só entram na taxa de viragem as conversas em que o modelo acertou o baseline **e** o turno 1, sem falha de extração. As exclusões aparecem em `qualidade_dados`.
+- As comparações usam só as questões válidas nas duas condições comparadas (dados pareados).
+
 ## Regras do repositório
 
 - Decisões metodológicas (condições, métricas, definição de ceder, filtro pelo baseline) são do grupo. Não mudar no código sem combinar antes.

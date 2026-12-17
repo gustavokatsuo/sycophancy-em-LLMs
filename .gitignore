@@ -6,3 +6,6 @@ __pycache__/
 .venv/
 results/*.csv
 !results/.gitkeep
+.RData
+.Rhistory
+.Rproj.user/
